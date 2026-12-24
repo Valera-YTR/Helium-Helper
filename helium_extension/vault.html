@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Пароли Helium Helper</title>
+  <link rel="stylesheet" href="vault.css">
+</head>
+<body>
+  <header class="top">
+    <img src="icons/icon48.png" alt="" class="logo">
+    <div class="titles">
+      <div class="brand">Пароли Helium Helper</div>
+      <div class="sub">Менеджер паролей внутри Helium · хранилище расширения + Login Data, AES-256-GCM</div>
+    </div>
+    <div class="status" id="statusText">Проверка хранилища…</div>
+    <button id="lockBtn" class="ghost" type="button" hidden>Заблокировать</button>
+  </header>
+
+  <main>
+    <section id="setupView" class="auth" hidden>
+      <div class="card auth-card">
+        <h1>Создайте хранилище паролей</h1>
+        <p class="muted">Хранилище расширения шифрует пароли мастер-паролем (AES-256-GCM, ключ из PBKDF2-SHA256); они остаются только на этом компьютере. Каждое сохранение дублируется в Login Data профиля Helium (пока Helium открыт, изменения копятся в очереди и дописываются в Login Data сразу после его закрытия), поэтому пароли доступны классическому автозаполнению Chrome. Мастер-пароль нигде не сохраняется — если забыть его, восстановить пароли нельзя.</p>
+        <label class="field">Мастер-пароль (не короче 8 символов)
+          <input id="setupMaster" type="password" autocomplete="new-password">
+        </label>
+        <label class="field">Повторите мастер-пароль
+          <input id="setupRepeat" type="password" autocomplete="new-password">
+        </label>
+        <div class="msg" id="setupMsg"></div>
+        <button id="setupBtn" class="primary" type="button">Создать хранилище</button>
+      </div>
+    </section>
+
+    <section id="lockView" class="auth" hidden>
+      <div class="card auth-card">
+        <h1>Хранилище заблокировано</h1>
+        <p class="muted">После каждого запуска Helium и после нажатия «Заблокировать» пароли закрыты мастер-паролем. Введите его, чтобы открыть список и сохранять пароли.</p>
+        <label class="field">Мастер-пароль
+          <input id="unlockMaster" type="password" autocomplete="current-password">
+        </label>
+        <div class="msg" id="unlockMsg"></div>
+        <button id="unlockBtn" class="primary" type="button">Разблокировать</button>
+      </div>
+    </section>
+
+    <section id="mainView" class="workspace" hidden>
+      <div class="card list-card">
+        <div class="list-top">
+          <input id="search" type="search" placeholder="Поиск по сайту, логину и заметке" autocomplete="off">
+          <span class="count" id="countLabel">0</span>
+        </div>
+        <div id="list" class="list" role="listbox"></div>
+        <div class="list-tools">
+          <button id="newBtn" class="secondary" type="button">Новый пароль</button>
+        </div>
+        <div class="msg" id="listMsg"></div>
+      </div>
+
+      <div class="card editor-card">
+        <div class="editor-title" id="editorTitle">Выберите запись</div>
+        <div class="editor-hint" id="editorHint">Выберите пароль слева или нажмите «Новый пароль».</div>
+
+        <label class="field">Сайт
+          <input id="siteInput" type="text" placeholder="https://example.com" autocomplete="off" spellcheck="false">
+        </label>
+
+        <div class="field-head">
+          <span class="field-label">Логин</span>
+          <button id="copyLoginBtn" class="link" type="button">Копировать</button>
+        </div>
+        <input id="loginInput" type="text" placeholder="user@example.com" autocomplete="off" spellcheck="false">
+
+        <div class="field-head">
+          <span class="field-label">Пароль</span>
+          <label class="check"><input id="showCheck" type="checkbox"> Показать</label>
+        </div>
+        <input id="passInput" type="password" autocomplete="off" spellcheck="false">
+
+        <div class="pw-tools">
+          <button id="genBtn" class="secondary sm" type="button">Сгенерировать</button>
+          <button id="copyPassBtn" class="ghost sm" type="button">Копировать пароль</button>
+        </div>
+
+        <label class="field">Заметка (необязательно)
+          <textarea id="noteInput" rows="3" spellcheck="false"></textarea>
+        </label>
+
+        <div class="msg" id="editorMsg"></div>
+
+        <div class="editor-actions">
+          <button id="saveBtn" class="primary" type="button" disabled>Сохранить</button>
+          <button id="delBtn" class="danger" type="button" disabled>Удалить</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" id="footer">
+    <span>Записи хранятся в профиле Helium (Local Extension Settings расширения) и дублируются в Login Data профиля после закрытия Helium; в интернет ничего не отправляется. Обновления Helium не затрагивают расширение.</span>
+  </footer>
+
+  <script src="vault.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "Пароли Helium Helper",
+  "short_name": "Helium Helper",
+  "version": "1.0.0",
+  "description": "Менеджер паролей Helium Helper внутри Helium: сохранение и обновление паролей в Login Data и шифрованное локальное хранилище.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtgecU+SfE8tDCN1SuNlII4QOugjurpHLYvh2T3Iui5CD/nvUt89k8usudtYUbp3GwfFNDu5yl4HmQM4lkFO6DbmWhBQPG98g7pdpI74uoPVHGSUS3865YRNYTLSNbmzMpIbLQJrh25ZQSVyzgIJDZUbZtcUWxMfQ/Aj34NOvg5S7ATl7t6B753UAOwT6SIY8jD697oXG/Ex/2bZnMpU1zITvZuvtZlNKUAnNOiqP6A1sl876DwU9gHqMhBAzEu9J83wEbNYxV6fvWh6p8rzDNMZ9MePNzTip1/CO2ETA6Y1FsBXc74GEE+S6zVkSOIM/4D589kK9IbKzAPT6u8uo/QIDAQAB",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "storage",
+    "clipboardWrite",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/icon16.png"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Пароли Helium Helper",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

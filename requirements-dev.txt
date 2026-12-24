@@ -1,0 +1,5 @@
+-r requirements.txt
+# Только для пересборки логотипа, иконок и обложки (tools/build_logo.py).
+Pillow>=10
+# Только для сборки dist\HeliumHelper.exe (tools/build_exe.py).
+pyinstaller>=6

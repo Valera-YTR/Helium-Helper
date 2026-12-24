@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Пароли Helium Helper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <img src="icons/icon48.png" alt="" class="logo">
+    <div class="titles">
+      <div class="title">Пароли Helium Helper</div>
+      <div class="sub" id="statusText">Проверка хранилища…</div>
+    </div>
+  </header>
+
+  <main>
+    <section id="setupView" hidden>
+      <h2>Создайте хранилище</h2>
+      <p class="muted">Придумайте мастер-пароль не короче 8 символов. Он шифрует пароли и нигде не сохраняется — восстановить забытый мастер-пароль невозможно.</p>
+      <label class="field">Мастер-пароль
+        <input id="setupMaster" type="password" autocomplete="new-password">
+      </label>
+      <label class="field">Повторите мастер-пароль
+        <input id="setupRepeat" type="password" autocomplete="new-password">
+      </label>
+      <div class="msg" id="setupMsg"></div>
+      <button id="setupBtn" class="primary wide" type="button">Создать хранилище</button>
+    </section>
+
+    <section id="lockView" hidden>
+      <h2>Хранилище заблокировано</h2>
+      <p class="muted">Введите мастер-пароль, чтобы открыть пароли и менеджер.</p>
+      <label class="field">Мастер-пароль
+        <input id="unlockMaster" type="password" autocomplete="current-password">
+      </label>
+      <div class="msg" id="unlockMsg"></div>
+      <button id="unlockBtn" class="primary wide" type="button">Разблокировать</button>
+    </section>
+
+    <section id="mainView" hidden>
+      <div class="vault-card">
+        <div class="vault-head">
+          <span class="dot" aria-hidden="true"></span>
+          <div class="vault-titles">
+            <div class="vault-title">Хранилище разблокировано</div>
+            <div class="vault-sub" id="countText">Паролей сохранено: 0</div>
+          </div>
+        </div>
+        <button id="openVaultBtn" class="primary wide" type="button">Открыть менеджер</button>
+        <button id="lockBtn" class="linkbtn" type="button">Заблокировать</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">Всё хранится только на этом компьютере.</footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
