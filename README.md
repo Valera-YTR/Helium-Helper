@@ -536,4 +536,4 @@ python -X utf8 tools\build_logo.py
 
 ## Лицензия
 
-[MIT](LICENSE) © Helium Helper contributors
+[MIT](LICENSE) © Valera-YTR
